@@ -1,6 +1,7 @@
 package com.andersoncalasans.trabalho_loja.model;
 
 import jakarta.persistence.*;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
 @Entity
@@ -21,6 +22,7 @@ public class Pedido {
     @JoinColumn(name = "produto_id")
     private Produto produto;
 
+    @Min(1)
     @Column(nullable = false)
     private Integer quantidade;
 }
