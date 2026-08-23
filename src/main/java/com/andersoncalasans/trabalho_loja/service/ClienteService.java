@@ -4,6 +4,7 @@ import com.andersoncalasans.trabalho_loja.model.Cliente;
 import com.andersoncalasans.trabalho_loja.repository.ClienteRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @Service
@@ -15,8 +16,12 @@ public class ClienteService {
         this.repository = repository;
     }
 
-    public Cliente criar(Cliente cliente) {
-        return repository.save(cliente);
+    public Cliente criar(String nome) {
+        Cliente novoCliente = new Cliente();
+        novoCliente.setNome(nome);
+        novoCliente.setClienteDesde(LocalDate.now());
+
+        return repository.save(novoCliente);
     }
 
     public List<Cliente> listarTodos() {

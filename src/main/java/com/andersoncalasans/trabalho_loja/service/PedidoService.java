@@ -1,5 +1,6 @@
 package com.andersoncalasans.trabalho_loja.service;
 
+import com.andersoncalasans.trabalho_loja.controller.dto.PedidoRequestDTO;
 import com.andersoncalasans.trabalho_loja.model.Cliente;
 import com.andersoncalasans.trabalho_loja.model.Pedido;
 import com.andersoncalasans.trabalho_loja.model.Produto;
@@ -27,28 +28,30 @@ public class PedidoService {
         this.produtoRepository = produtoRepository;
     }
 
-    public Pedido criar(Pedido pedido) {
+    public Pedido criar(PedidoRequestDTO pedidoDto) {
 
         Cliente cliente = clienteRepository.findById(
-                pedido.getCliente().getId()
+                pedidoDto.clienteId()
         ).orElseThrow(() ->
                 new RuntimeException(
                         "Cliente não encontrado: "
-                        + pedido.getCliente().getId()
+                        + pedidoDto.clienteId()
                 )
         );
 
         Produto produto = produtoRepository.findById(
-                pedido.getProduto().getId()
+                pedidoDto.produtoId()
         ).orElseThrow(() ->
                 new RuntimeException(
                         "Produto não encontrado: "
-                        + pedido.getProduto().getId()
+                        + pedidoDto.produtoId()
                 )
         );
 
+        Pedido pedido = new Pedido();
         pedido.setCliente(cliente);
         pedido.setProduto(produto);
+        pedido.setQuantidade(pedidoDto.quantidade());
 
         return pedidoRepository.save(pedido);
     }

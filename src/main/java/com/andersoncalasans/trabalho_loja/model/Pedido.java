@@ -26,6 +26,15 @@ public class Pedido {
     @Column(nullable = false)
     private Integer quantidade;
 
+    public Pedido(Cliente cliente, Produto produto, Integer quantidade) {
+        this.cliente = cliente;
+        this.produto = produto;
+        this.quantidade = quantidade;
+    }
+
+    public Pedido() {
+    }
+
     public Long getId() {
         return id;
     }
