@@ -48,10 +48,7 @@ public class PedidoService {
                 )
         );
 
-        Pedido pedido = new Pedido();
-        pedido.setCliente(cliente);
-        pedido.setProduto(produto);
-        pedido.setQuantidade(pedidoDto.quantidade());
+        Pedido pedido = new Pedido(cliente, produto, pedidoDto.quantidade());
 
         return pedidoRepository.save(pedido);
     }

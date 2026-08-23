@@ -22,8 +22,8 @@ public class ClienteController {
     }
 
     @PostMapping
-    public ResponseEntity<Cliente> criar(@RequestBody String nome) {
-        return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(nome));
+    public ResponseEntity<Cliente> criar(@RequestBody Cliente cliente) {
+        return ResponseEntity.status(HttpStatus.CREATED).body(service.criar(cliente));
     }
 
     @GetMapping

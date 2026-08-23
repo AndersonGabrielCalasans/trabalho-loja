@@ -4,6 +4,8 @@ import jakarta.persistence.*;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotNull;
 
+import java.math.BigDecimal;
+
 @Entity
 @Table(name = "pedidos")
 public class Pedido {
@@ -26,10 +28,13 @@ public class Pedido {
     @Column(nullable = false)
     private Integer quantidade;
 
+    private BigDecimal total;
+
     public Pedido(Cliente cliente, Produto produto, Integer quantidade) {
         this.cliente = cliente;
         this.produto = produto;
         this.quantidade = quantidade;
+        this.total = produto.getPreco().multiply(BigDecimal.valueOf(quantidade));
     }
 
     public Pedido() {
@@ -37,6 +42,10 @@ public class Pedido {
 
     public Long getId() {
         return id;
+    }
+
+    public BigDecimal getTotal() {
+        return total;
     }
 
     public Cliente getCliente() {

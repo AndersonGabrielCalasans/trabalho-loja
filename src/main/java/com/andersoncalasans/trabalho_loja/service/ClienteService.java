@@ -16,11 +16,7 @@ public class ClienteService {
         this.repository = repository;
     }
 
-    public Cliente criar(String nome) {
-        Cliente novoCliente = new Cliente();
-        novoCliente.setNome(nome);
-        novoCliente.setClienteDesde(LocalDate.now());
-
+    public Cliente criar(Cliente novoCliente) {
         return repository.save(novoCliente);
     }
 
