@@ -87,12 +87,13 @@ Banco de Dados H2
 
 ### Pedido
 
-| Campo | Tipo |
-|---|---|
-| id | Long |
-| cliente | Cliente |
-| produto | Produto |
-| quantidade | Integer |
+| Campo      | Tipo       |
+|------------|------------|
+| id         | Long       |
+| cliente    | Cliente    |
+| produto    | Produto    |
+| quantidade | Integer    |
+| total      | BigDeciaml |
 
 A entidade `Pedido` possui relacionamentos `@ManyToOne` com `Cliente` e `Produto`.
 
